@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Student System</title>
+    
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2d4364;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #3c9dff;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #77f6ff;
+            font-size: 15px;
+        }
+
+        .card {
+            background: #b38181;
+            border: 1px solid #9c9c9c;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ffffff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #000000;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #btn-add {
+            background-color: #ff8080;
+        }
+
+        #btn-show {
+            background-color: #ff8080;
+        }
+
+        .list-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #classmate-list-content div {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>School Student System</h1>
+            <p>Register a student and see who have registered.</p>
+        </div>
+
+        <div class="card">
+            <input type="text" id="name-input" placeholder="Name">
+            <input type="text" id="section-input" placeholder="Section">
+            <input type="text" id="subject-input" placeholder="Favorite Subject">
+            
+            <div class="button-group">
+                <button id="btn-add" py-click="add_classmate">Add Classmate</button>
+                <button id="btn-show" py-click="show_list">Show List</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="list-header">Student List</div>
+            <div id="classmate-list-content">
+                </div>
+        </div>
+    </div>
+
+    <script type="py" src="./main.py"></script>
+
+</body>
+</html>
